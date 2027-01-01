@@ -1164,6 +1164,27 @@
         @media (max-width: 520px) {
             .theme-toggle { width: 38px; height: 38px; }
         }
+
+        /* ========== GLOBAL BURGUNDY BUTTON THEME ========== */
+        button,
+        .btn,
+        .product-card .footer .add-btn {
+            background-color: #800020 !important;
+            color: #ffffff !important;
+            border-color: #800020 !important;
+        }
+        button:hover,
+        .btn:hover,
+        .product-card .footer .add-btn:hover {
+            background-color: #5c0017 !important;
+            border-color: #5c0017 !important;
+            color: #ffffff !important;
+        }
+        button:focus-visible,
+        .btn:focus-visible {
+            outline: 3px solid rgba(128, 0, 32, 0.35);
+            outline-offset: 3px;
+        }
     </style>
 </head>
 
