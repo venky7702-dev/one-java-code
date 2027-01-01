@@ -1116,6 +1116,52 @@
                 font-size: 13px;
             }
         }
+
+        /* ========== DARK THEME ========== */
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #111318;
+            --bg-card: #1b1f27;
+            --primary: #f1f3f8;
+            --primary-light: #dce1eb;
+            --accent: #f08b70;
+            --accent-light: #49302d;
+            --accent-dark: #dc7357;
+            --muted: #a6adbb;
+            --muted-light: #7f8898;
+            --surface: #252a34;
+            --success: #36b5a5;
+            --warning: #d9b85f;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
+            --shadow-hover: 0 12px 48px rgba(0, 0, 0, 0.38);
+        }
+        html[data-theme="dark"] body { background: var(--bg); color: var(--primary); }
+        html[data-theme="dark"] header,
+        html[data-theme="dark"] #mobileMenu {
+            background: rgba(27, 31, 39, 0.94);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        html[data-theme="dark"] .search-wrap:focus-within { background: #303642; }
+        html[data-theme="dark"] .search-wrap input { color: var(--primary); }
+        html[data-theme="dark"] .btn-outline { border-color: rgba(241, 243, 248, 0.22); }
+        html[data-theme="dark"] .product-card .wish-btn {
+            background: rgba(30, 34, 43, 0.92);
+            color: var(--primary);
+        }
+        html[data-theme="dark"] .cart-count { border-color: var(--bg-card); }
+        html[data-theme="dark"] input,
+        html[data-theme="dark"] textarea,
+        html[data-theme="dark"] select {
+            background-color: var(--surface);
+            color: var(--primary);
+            border-color: #414957;
+        }
+        html[data-theme="dark"] input::placeholder,
+        html[data-theme="dark"] textarea::placeholder { color: var(--muted-light); }
+        .theme-toggle { flex: 0 0 auto; }
+        @media (max-width: 520px) {
+            .theme-toggle { width: 38px; height: 38px; }
+        }
     </style>
 </head>
 
@@ -1151,6 +1197,7 @@
                 </div>
 
                 <div class="header-actions">
+                    <button class="icon-btn theme-toggle" id="themeToggle" type="button" title="Switch to dark theme" aria-label="Switch to dark theme" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
                     <button class="icon-btn" title="Account" aria-label="Account"><i class="far fa-user"></i></button>
                     <button class="icon-btn" title="Wishlist" aria-label="Wishlist"><i class="far fa-heart"></i></button>
                     <div class="cart-wrap">
@@ -1615,6 +1662,29 @@
         // ============================================================
         // EVENT BINDINGS
         // ============================================================
+
+        // Theme toggle (remember the visitor's choice)
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('nexusshop-theme');
+        if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+
+        function syncThemeToggle() {
+            const isDark = document.documentElement.dataset.theme === 'dark';
+            themeToggle.innerHTML = isDark
+                ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+                : '<i class="fas fa-moon" aria-hidden="true"></i>';
+            themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+            themeToggle.setAttribute('aria-label', themeToggle.title);
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+        syncThemeToggle();
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            if (nextTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+            else delete document.documentElement.dataset.theme;
+            localStorage.setItem('nexusshop-theme', nextTheme);
+            syncThemeToggle();
+        });
 
         // Search
         searchBtn.addEventListener('click', () => filterProducts(searchInput.value));
