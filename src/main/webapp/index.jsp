@@ -1136,7 +1136,8 @@
             --shadow-hover: 0 12px 48px rgba(0, 0, 0, 0.38);
         }
         html[data-theme="dark"] body { background: var(--bg); color: var(--primary); }
-        html[data-theme="dark"] .newsletter-wrap .text h3 { color: #000; }
+        html[data-theme="dark"] .newsletter-wrap .text h3,
+        html[data-theme="dark"] .newsletter-wrap .text p { color: #000; }
         html[data-theme="dark"] header,
         html[data-theme="dark"] #mobileMenu {
             background: rgba(27, 31, 39, 0.94);
